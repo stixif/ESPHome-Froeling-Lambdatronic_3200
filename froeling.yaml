@@ -1,77 +1,281 @@
+
 esphome:
-  name: froeling # If you're intending to use the Dashboard provided in this Repo - DO NOT CHANGE THE NAME -> readme.md
+  name: froeling
+  friendly_name: S4T-froeling
+
+  on_loop:
+    then:
+      - lambda: |-
+          static bool initialized = false;
+          if (!initialized) {
+            id(auto_restart_switch).turn_on();
+            initialized = true;
+          }
+
+
+# ==========================================
+# ESP32
+# ==========================================
 
 esp32:
-  board: wemos_d1_mini32
+  board: esp32dev
+  framework:
+    type: arduino
 
-# Enable logging
-logger:
-  baud_rate: 0
-  level: INFO
 
-# Enable Home Assistant API
-api:
-  encryption:
-    key: ""
-
-ota:
-  - platform: esphome
-    password: ""
-
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-web_server:
-  port: 80
+# ==========================================
+# SUBSTITUTIONS
+# ==========================================
 
 substitutions:
   name: froeling
   modbus_controller_id: froeling
 
+
+# ==========================================
+# WEB SERVER
+# ==========================================
+
+web_server:
+  port: 80
+  version: 3
+  local: true
+
+  auth:
+    username: !secret web_server_username
+    password: !secret web_server_password
+    type: digest
+
+  sorting_groups:
+    - id: status
+      name: "Systemstatus"
+      sorting_weight: 10
+
+    - id: network_group
+      name: "Netzwerk"
+      sorting_weight: 20
+
+    - id: boiler_group
+      name: "Kessel"
+      sorting_weight: 30
+
+    - id: settings_group
+      name: "Einstellungen"
+      sorting_weight: 40
+
+    - id: maintenance
+      name: "Wartung"
+      sorting_weight: 90
+
+
+# ==========================================
+# FROELING ZUGANGSDATEN
+# ==========================================
+
+# KUNDE: 1
+# INSTALLATEUR: 543
+# SERVICE: -7
+
+
+# ==========================================
+# LOGGER
+# ==========================================
+
+logger:
+  baud_rate: 0
+  level: INFO
+
+
+# ==========================================
+# HOME ASSISTANT API
+# ==========================================
+
+api:
+  encryption:
+    key: !secret api_key_froeling
+
+
+# ==========================================
+# OTA UPDATE
+# ==========================================
+
+ota:
+  - platform: esphome
+    encryption:
+      key: !secret api_key_froeling
+
+  # Webserver OTA bleibt zusätzlich erhalten
+  - platform: web_server
+
+
+# ==========================================
+# WIFI
+# ==========================================
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Kein WLAN-Energiesparmodus
+  power_save_mode: none
+
+  # Hohe Sendeleistung
+  output_power: 20dB
+
+  ap:
+    ssid: "P4D-Froeling Fallback Hotspot"
+    password: !secret wifi_password
+
+
+# ==========================================
+# UART / MODBUS
+# ==========================================
+
 uart:
   - id: uartfroeling
-    tx_pin: 17
-    rx_pin: 16
+    tx_pin: GPIO17
+    rx_pin: GPIO16
     baud_rate: 57600
     data_bits: 8
     stop_bits: 1
     parity: NONE
 
+
 modbus:
   id: modbus1
   uart_id: uartfroeling
+  send_wait_time: 50ms
+  turnaround_time: 100ms
+
 
 modbus_controller:
   - id: froeling
     address: 2
     modbus_id: modbus1
     setup_priority: -10
-    update_interval: "60s"
-    command_throttle: "100ms"
+    update_interval: 60s
 
-switch:
-  - platform: restart
-    name: "Restart ESP"
+
+# ==========================================
+# EXTERNAL FROELING PACKAGE
+# ==========================================
 
 packages:
   remote_package:
     url: https://github.com/stixif/ESPHome-Froeling-Lambdatronic_3200
-    ref: S4T-50.04-B05.08
-    files: [
-      austragung.yaml,
-      boiler_01.yaml,
-      heizkreis01.yaml,
-      heizkreis02.yaml,
-      kessel.yaml,
-      puffer_01.yaml,
-      zirkulationspumpe.yaml,
-      solarthermie.yaml,
-      ]
-
+    ref: S4T-B05.08
+    files:
+      - boiler_01.yaml
+      - heizkreis01.yaml
+      - heizkreis02.yaml
+      - kessel.yaml
+      - puffer_01.yaml
     refresh: 1d
 
+
+# ==========================================
+# BUTTONS
+# ==========================================
+
+button:
+  - platform: restart
+    name: "Restart ESP"
+    id: restart_esp
+    entity_category: config
+    web_server:
+      sorting_group_id: maintenance
+      sorting_weight: 10
+
+
+# ==========================================
+# SWITCHES
+# ==========================================
+
+switch:
+
+  # Automatischer Neustart
+  - platform: template
+    name: "Automatischer Neustart"
+    id: auto_restart_switch
+    optimistic: true
+    icon: mdi:restart
+
+    web_server:
+      sorting_group_id: settings_group
+      sorting_weight: 10
+
+  # Der tägliche Neustart wird über den
+  # vorhandenen Intervall-Mechanismus gesteuert.
+
+
+# ==========================================
+# AUTOMATISCHER NEUSTART
+# ==========================================
+
+interval:
+  - interval: 24h
+    then:
+      - if:
+          condition:
+            switch.is_on: auto_restart_switch
+          then:
+            - logger.log:
+                format: "Automatischer Neustart wird ausgeführt."
+
+            - button.press: restart_esp
+
+          else:
+            - logger.log:
+                format: "Automatischer Neustart deaktiviert."
+
+
+# ==========================================
+# CAPTIVE PORTAL
+# ==========================================
+
+# captive_portal:
+#
+# Bei Bedarf aktivieren, wenn der Fallback-Hotspot
+# mit Captive Portal verwendet werden soll.
+
+
+# ==========================================
+# SENSORS
+# ==========================================
+
 sensor:
+
+  # WLAN Signalstärke
+  - platform: wifi_signal
+    name: "A-Wi-Fi Signalstärke"
+    id: wifi_signal_strength
+    update_interval: 60s
+    entity_category: diagnostic
+    icon: mdi:wifi
+
+    web_server:
+      sorting_group_id: network_group
+      sorting_weight: 10
+
+
+  # Betriebszeit
+  - platform: uptime
+    name: "Froeling Betriebszeit"
+    type: seconds
+    update_interval: 60s
+    filters:
+      - lambda: return x / 3600.0;
+    unit_of_measurement: "h"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    icon: mdi:clock-outline
+
+    web_server:
+      sorting_group_id: status
+      sorting_weight: 20
+
+
+  # Fröling Außentemperatur
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
     name: "${name} Aussentemperatur"
@@ -79,25 +283,69 @@ sensor:
     register_type: read
     address: 4
     unit_of_measurement: "°C"
-    device_class: "temperature"
-    state_class: "measurement"
+    device_class: temperature
+    state_class: measurement
     value_type: S_WORD
     filters:
       - multiply: 0.5
 
+    web_server:
+      sorting_group_id: boiler_group
+      sorting_weight: 10
+
+
+# ==========================================
+# MODBUS NUMBER
+# ==========================================
+
 number:
+
+  # Kessel-Solltemperatur
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
     name: "${name} Kessel-Solltemperatur"
     id: ${name}_Kessel_Solltemperatur
-    address: 41
+    address: 28
     unit_of_measurement: "°C"
     value_type: U_WORD
     multiply: 2
     min_value: 70
     max_value: 90
 
+    web_server:
+      sorting_group_id: settings_group
+      sorting_weight: 20
+
+
+# ==========================================
+# TEXT SENSORS
+# ==========================================
+
 text_sensor:
+
+  # WLAN Informationen
+  - platform: wifi_info
+
+    ip_address:
+      name: "IP-Adresse"
+      entity_category: diagnostic
+      icon: mdi:ip-network
+
+      web_server:
+        sorting_group_id: network_group
+        sorting_weight: 20
+
+    ssid:
+      name: "WLAN Netzwerk"
+      entity_category: diagnostic
+      icon: mdi:wifi
+
+      web_server:
+        sorting_group_id: network_group
+        sorting_weight: 30
+
+
+  # Fröling Anlagenzustand
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
     name: "${name} Anlagenzustand"
@@ -105,12 +353,14 @@ text_sensor:
     register_type: read
     address: 4000
     raw_encode: HEXBYTES
+
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::word_from_hex_str(x, 0);
+
       switch (value) {
-        case 0: return std::string("Winterbetrieb");
-        case 1: return std::string("Sommerbetrieb");
-        case 2: return std::string("Übergangsbetrieb");
+        case 0: return std::string("Dauerlast");
+        case 1: return std::string("Brauchwasser");
+        case 2: return std::string("Automatik");
         case 3: return std::string("Scheitholzbetrieb");
         case 4: return std::string("Reinigen");
         case 5: return std::string("Ausgeschaltet");
@@ -119,8 +369,15 @@ text_sensor:
         case 8: return std::string("Reinigen");
         default: return std::string("----");
       }
+
       return x;
 
+    web_server:
+      sorting_group_id: status
+      sorting_weight: 10
+
+
+  # Fröling Kesselzustand
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
     name: "${name} Kesselzustand"
@@ -128,8 +385,10 @@ text_sensor:
     register_type: read
     address: 4001
     raw_encode: HEXBYTES
+
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::word_from_hex_str(x, 0);
+
       switch (value) {
         case 0: return std::string("STÖRUNG");
         case 1: return std::string("Kessel Aus");
@@ -208,4 +467,9 @@ text_sensor:
         case 74: return std::string("STÖRUNG sicher");
         default: return std::string("----");
       }
+
       return x;
+
+    web_server:
+      sorting_group_id: status
+      sorting_weight: 30
