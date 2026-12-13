@@ -1,0 +1,217 @@
+switch:
+  - platform: template
+    name: "${name} Schreibfreigabe Kessel-Solltemperatur"
+    id: froeling_b0519_write_boiler_target
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Vorlauf bei +10°C"
+    id: froeling_b0519_write_hk1_plus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Vorlauf bei -10°C"
+    id: froeling_b0519_write_hk1_minus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Absenkung"
+    id: froeling_b0519_write_hk1_reduction
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Vorlauf bei +10°C"
+    id: froeling_b0519_write_hk2_plus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Vorlauf bei -10°C"
+    id: froeling_b0519_write_hk2_minus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Absenkung"
+    id: froeling_b0519_write_hk2_reduction
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe Boiler 1 Solltemperatur"
+    id: froeling_b0519_write_boiler1_target
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe Boiler 1 Nachladetemperatur"
+    id: froeling_b0519_write_boiler1_recharge
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+number:
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Kessel-Solltemperatur"
+    id: ${name}_Kessel_Solltemperatur
+    register_type: holding
+    address: 0
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 70
+    max_value: 90
+    write_lambda: |-
+      if (!id(froeling_b0519_write_boiler_target).state) {
+        ESP_LOGW("froeling", "Schreibzugriff Kessel-Solltemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK1 Gewuenschte Vorlauftemperatur bei +10°C"
+    id: ${name}_HK1_Vorlauf_Temperatur_10C_Aussentemperatur
+    register_type: holding
+    address: 1031
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 10
+    max_value: 110
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk1_plus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Vorlauf bei +10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK1 Gewuenschte Vorlauftemperatur bei -10°C"
+    id: ${name}_HK1_Vorlauf_Temperatur_minus_10C_Aussentemperatur
+    register_type: holding
+    address: 1032
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 10
+    max_value: 110
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk1_minus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Vorlauf bei -10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK1 Absenkung der Vorlauftemperatur"
+    id: ${name}_HK1_Absenkung_der_Vorlauftemperatur_im_Absenkbetrieb
+    register_type: holding
+    address: 1033
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 70
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk1_reduction).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Absenkung gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK2 Gewuenschte Vorlauftemperatur bei +10°C"
+    id: ${name}_HK2_Vorlauf_Temperatur_10C_Aussentemperatur
+    register_type: holding
+    address: 1061
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 10
+    max_value: 110
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk2_plus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK2 Vorlauf bei +10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK2 Gewuenschte Vorlauftemperatur bei -10°C"
+    id: ${name}_HK2_Vorlauf_Temperatur_minus_10C_Aussentemperatur
+    register_type: holding
+    address: 1062
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 10
+    max_value: 110
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk2_minus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK2 Vorlauf bei -10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} HK2 Absenkung der Vorlauftemperatur"
+    id: ${name}_HK2_Absenkung_der_Vorlauftemperatur_im_Absenkbetrieb
+    register_type: holding
+    address: 1063
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 70
+    write_lambda: |-
+      if (!id(froeling_b0519_write_hk2_reduction).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK2 Absenkung gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Boiler 1 Gewuenschte Boilertemperatur"
+    id: ${name}_Boiler_1_Gewuenschte_Boilertemperatur
+    register_type: holding
+    address: 1631
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 10
+    max_value: 100
+    write_lambda: |-
+      if (!id(froeling_b0519_write_boiler1_target).state) {
+        ESP_LOGW("froeling", "Schreibzugriff Boiler 1 Solltemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Boiler 1 Nachladen unter Temperatur"
+    id: ${name}_Boiler_1_Nachladen_wenn_Boilertemperatur_unter
+    register_type: holding
+    address: 1632
+    unit_of_measurement: "°C"
+    value_type: U_WORD
+    min_value: 1
+    max_value: 90
+    write_lambda: |-
+      if (!id(froeling_b0519_write_boiler1_recharge).state) {
+        ESP_LOGW("froeling", "Schreibzugriff Boiler 1 Nachladetemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;

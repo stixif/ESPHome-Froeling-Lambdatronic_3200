@@ -1,0 +1,240 @@
+text_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 1"
+    id: ${name}_Aktiver_Fehlercode_1
+    register_type: read
+    address: 3000
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 2"
+    id: ${name}_Aktiver_Fehlercode_2
+    register_type: read
+    address: 3001
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 3"
+    id: ${name}_Aktiver_Fehlercode_3
+    register_type: read
+    address: 3002
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 4"
+    id: ${name}_Aktiver_Fehlercode_4
+    register_type: read
+    address: 3003
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 5"
+    id: ${name}_Aktiver_Fehlercode_5
+    register_type: read
+    address: 3004
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 6"
+    id: ${name}_Aktiver_Fehlercode_6
+    register_type: read
+    address: 3005
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 7"
+    id: ${name}_Aktiver_Fehlercode_7
+    register_type: read
+    address: 3006
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 8"
+    id: ${name}_Aktiver_Fehlercode_8
+    register_type: read
+    address: 3007
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 9"
+    id: ${name}_Aktiver_Fehlercode_9
+    register_type: read
+    address: 3008
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 10"
+    id: ${name}_Aktiver_Fehlercode_10
+    register_type: read
+    address: 3009
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 11"
+    id: ${name}_Aktiver_Fehlercode_11
+    register_type: read
+    address: 3010
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 12"
+    id: ${name}_Aktiver_Fehlercode_12
+    register_type: read
+    address: 3011
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 13"
+    id: ${name}_Aktiver_Fehlercode_13
+    register_type: read
+    address: 3012
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 14"
+    id: ${name}_Aktiver_Fehlercode_14
+    register_type: read
+    address: 3013
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 15"
+    id: ${name}_Aktiver_Fehlercode_15
+    register_type: read
+    address: 3014
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 16"
+    id: ${name}_Aktiver_Fehlercode_16
+    register_type: read
+    address: 3015
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 17"
+    id: ${name}_Aktiver_Fehlercode_17
+    register_type: read
+    address: 3016
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 18"
+    id: ${name}_Aktiver_Fehlercode_18
+    register_type: read
+    address: 3017
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 19"
+    id: ${name}_Aktiver_Fehlercode_19
+    register_type: read
+    address: 3018
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Aktiver Fehlercode 20"
+    id: ${name}_Aktiver_Fehlercode_20
+    register_type: read
+    address: 3019
+    raw_encode: HEXBYTES
+    lambda: |-
+      uint16_t code = modbus::helpers::word_from_hex_str(x, 0);
+      if (code == 0xFFFF) return std::string("Kein Fehler");
+      return std::string("Fehlercode ") + std::to_string(code);

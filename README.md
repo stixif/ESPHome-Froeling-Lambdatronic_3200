@@ -10,8 +10,7 @@
 
 ## ESHome RS232 to TTL - ESP32 - Read data from Froeling / Lambdatronic 3200
 
-I'm testing this with my Fröling SP Dual 20 (V 50.04 B 05.19). But I assume it could also work for other models that have the Lambdatronic 3200 control unit. Feedback appreciated.
-I requested and received from Fröling support the ModBus communication protocol for V 50.04 B 05.19 (see pdf file).
+The repository includes separate ESPHome entry points for the original S4T-B05.08 register profile and the V50.04 B05.19 Modbus-2014 profile. The included ModBus manual documents V50.04 B05.19. Feedback for other Lambdatronic 3200 models is appreciated.
 
 ### Parts
   
@@ -34,8 +33,20 @@ Connect an RS232 (DB9) cable between the "MAX3232 DB9 RS232 TTL converter" and y
 - Click on the user icon
 - Enter code "-7"
 - Settings > General Settings > MODBUS Settings > Modbus Protokoll RTU (1)
-- Settings > General Settings > MODBUS Settings > use Modbus Protokoll 2014 -> yes
 - Settings > General Settings > MODBUS Settings > Use COM2 as MODBUS Interface -> yes
+
+### Firmware profiles and write permissions
+
+Select one configuration file for the installed firmware:
+
+- `froeling.yaml` keeps the branch's original B05.08 register map.
+- `froeling_b0519.yaml` uses the B05.19 register map from the included manual. It requires firmware that supports Modbus protocol 2014 (B05.10 or later) and `use Modbus Protokoll 2014 -> yes`.
+
+Do not combine the two profile packages: the B05.19 manual uses regrouped register addresses, so the same offsets can represent different values between profiles. The B05.19 profile adds current boiler readings, outdoor/heating-circuit/boiler/buffer readings, digital inputs, and the 20 current error slots. The Modbus error slots report active messages only, not the complete historical error log.
+
+Each writable number has a corresponding `Schreibfreigabe` switch. All permission switches start OFF and return to OFF after a restart. Enable only the specific parameter before writing it. The original B05.08 optional packages `austragung.yaml`, `solarthermie.yaml`, and `zirkulationspumpe.yaml` are not included in either profile because their addresses have not been verified for these firmware profiles.
+
+Both entry points currently use COM2/Modbus. COM1 is a separate Fröling service protocol; selecting COM1 requires a dedicated protocol driver and cannot be done by changing the UART pins alone. Dynamic COM1 menu discovery, time-range operations, time synchronization, and historical error events are not part of this COM2 profile.
 
 ### Home Assistant Dashboard
 
@@ -47,28 +58,7 @@ Connect an RS232 (DB9) cable between the "MAX3232 DB9 RS232 TTL converter" and y
 
 ### ESPHome
 
-I divided the yaml file into several sections and added them to the main file as a remote package to provide a better overview.  
-Just flash the "froeling.yaml" to your ESP32. (Edit API, OTA & WiFi according to your device/environment)
-
-As the setup of the heating unit can vary a lot for everyone remove the reference to the *.yaml files for the components you don't need before flashing.
-
-```
-packages:
-  remote_package:
-    url: https://github.com/GyroGearl00se/ESPHome-Froeling-Lambdatronic_3200
-    ref: main
-    files: [
-      austragung.yaml,
-      boiler_01.yaml,
-      heizkreis01.yaml,
-      heizkreis02.yaml,
-      kessel.yaml,
-      puffer_01.yaml,
-      zirkulationspumpe.yaml,
-      solarthermie.yaml,
-      ]
-
-```
+The shared device settings are in `froeling_common.yaml`; the two entry points select firmware-specific register packages. From a checkout of this repository, flash `froeling.yaml` for the original B05.08 map or `froeling_b0519.yaml` for B05.19/Modbus 2014. Keep the referenced YAML files beside the selected entry point. Edit API, OTA and WiFi secrets according to your device/environment.
 
 ### 3D Printed case
 

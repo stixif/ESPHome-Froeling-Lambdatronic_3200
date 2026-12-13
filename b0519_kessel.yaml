@@ -1,0 +1,558 @@
+sensor:
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Kesseltemperatur"
+    id: ${name}_Kesseltemperatur
+    register_type: read
+    address: 0
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Abgastemperatur"
+    id: ${name}_Abgastemperatur
+    register_type: read
+    address: 1
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Boardtemperatur"
+    id: ${name}_Boardtemperatur
+    register_type: read
+    address: 2
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Restsauerstoffgehalt"
+    id: ${name}_Restsauerstoffgehalt
+    register_type: read
+    address: 3
+    unit_of_measurement: "%"
+    state_class: measurement
+    accuracy_decimals: 1
+    value_type: U_WORD
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Position Primaerluftklappe"
+    id: ${name}_Position_Primaerluftklappe
+    register_type: read
+    address: 4
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Position Sekundaerluftklappe"
+    id: ${name}_Position_Sekundaerluftklappe
+    register_type: read
+    address: 5
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Saugzugdrehzahl"
+    id: ${name}_Saugzugdrehzahl
+    register_type: read
+    address: 6
+    unit_of_measurement: "rpm"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Fuehler 1"
+    id: ${name}_Fuehler_1
+    register_type: read
+    address: 7
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Abgastemperatur nach Brennwertwaermetauscher"
+    id: ${name}_Abgastemperatur_nach_Brennwertwaermetauscher
+    register_type: read
+    address: 8
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Ruecklauffuehler"
+    id: ${name}_Ruecklauffuehler
+    register_type: read
+    address: 9
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Luftgeschwindigkeit Ansaugoeffnung"
+    id: ${name}_Luftgeschwindigkeit_Ansaugoeffnung
+    register_type: read
+    address: 10
+    unit_of_measurement: "m/s"
+    state_class: measurement
+    accuracy_decimals: 2
+    value_type: U_WORD
+    filters:
+      - multiply: 0.01
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Primaerluft"
+    id: ${name}_Primaerluft
+    register_type: read
+    address: 11
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Saugzug Ansteuerung"
+    id: ${name}_Saugzug_Ansteuerung
+    register_type: read
+    address: 12
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Sekundaerluft"
+    id: ${name}_Sekundaerluft
+    register_type: read
+    address: 13
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Kesselstellgroesse"
+    id: ${name}_Kesselstellgroesse
+    register_type: read
+    address: 14
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Abgas Solltemperatur"
+    id: ${name}_Abgas_Solltemperatur
+    register_type: read
+    address: 15
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Sauerstoffregler"
+    id: ${name}_Sauerstoffregler
+    register_type: read
+    address: 16
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Boardtemperatur Pelletsmodul"
+    id: ${name}_Boardtemperatur_Pelletsmodul
+    register_type: read
+    address: 17
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Ansauglufttemperatur"
+    id: ${name}_Ansauglufttemperatur
+    register_type: read
+    address: 18
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stromaufnahme Austragsschnecke"
+    id: ${name}_Stromaufnahme_Austragsschnecke
+    register_type: read
+    address: 19
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    value_type: U_WORD
+    filters:
+      - multiply: 0.001
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden"
+    id: ${name}_Betriebsstunden
+    register_type: read
+    address: 20
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Fuellstand Pelletsbehaelter"
+    id: ${name}_Fuellstand_Pelletsbehaelter
+    register_type: read
+    address: 21
+    unit_of_measurement: "%"
+    state_class: measurement
+    accuracy_decimals: 1
+    value_type: U_WORD
+    filters:
+      - multiply: 0.0048309178743961
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Anzahl Brennerstarts"
+    id: ${name}_Anzahl_Brennerstarts
+    register_type: read
+    address: 22
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Anzahl Zuendungsstarts"
+    id: ${name}_Anzahl_Zuendungsstarts
+    register_type: read
+    address: 23
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Feuererhaltung"
+    id: ${name}_Betriebsstunden_Feuererhaltung
+    register_type: read
+    address: 24
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Einschub"
+    id: ${name}_Einschub
+    register_type: read
+    address: 25
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Einschubregler"
+    id: ${name}_Einschubregler
+    register_type: read
+    address: 26
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Errechnete Kesselsolltemperatur"
+    id: ${name}_Errechnete_Kesselsolltemperatur
+    register_type: read
+    address: 27
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Solar Fuehler Puffer unten"
+    id: ${name}_Solar_Fuehler_Puffer_unten
+    register_type: read
+    address: 28
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stromaufnahme Foerderschnecke"
+    id: ${name}_Stromaufnahme_Foerderschnecke
+    register_type: read
+    address: 29
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    value_type: U_WORD
+    filters:
+      - multiply: 0.001
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stromaufnahme Zellradschleuse"
+    id: ${name}_Stromaufnahme_Zellradschleuse
+    register_type: read
+    address: 30
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    value_type: U_WORD
+    filters:
+      - multiply: 0.001
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stromaufnahme Stokerschnecke"
+    id: ${name}_Stromaufnahme_Stokerschnecke
+    register_type: read
+    address: 31
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    value_type: U_WORD
+    filters:
+      - multiply: 0.001
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Feuerraum Unterdruck"
+    id: ${name}_Feuerraum_Unterdruck
+    register_type: read
+    address: 32
+    unit_of_measurement: "Pa"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Ruecklaufpumpen Ansteuerung"
+    id: ${name}_Ruecklaufpumpen_Ansteuerung
+    register_type: read
+    address: 36
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Stokerschnecke"
+    id: ${name}_Betriebsstunden_Stokerschnecke
+    register_type: read
+    address: 39
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Foerderschnecke"
+    id: ${name}_Betriebsstunden_Foerderschnecke
+    register_type: read
+    address: 40
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Zellradschleuse"
+    id: ${name}_Betriebsstunden_Zellradschleuse
+    register_type: read
+    address: 41
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Lambdasonde"
+    id: ${name}_Betriebsstunden_Lambdasonde
+    register_type: read
+    address: 47
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Saugturbine"
+    id: ${name}_Betriebsstunden_Saugturbine
+    register_type: read
+    address: 48
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Betriebsstunden Saugzug"
+    id: ${name}_Betriebsstunden_Saugzug
+    register_type: read
+    address: 51
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stunden seit letzter Wartung"
+    id: ${name}_Stunden_seit_letzter_Wartung
+    register_type: read
+    address: 55
+    unit_of_measurement: "h"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stunden im Pelletsbetrieb"
+    id: ${name}_Stunden_im_Pelletsbetrieb
+    register_type: read
+    address: 62
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Stunden im Heizen"
+    id: ${name}_Stunden_im_Heizen
+    register_type: read
+    address: 63
+    unit_of_measurement: "h"
+    state_class: total_increasing
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Ruecklauf Soll errechnet"
+    id: ${name}_Ruecklauf_Soll_errechnet
+    register_type: read
+    address: 66
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+    filters:
+      - multiply: 0.5
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Drehzahl Kesselladepumpe"
+    id: ${name}_Drehzahl_Kesselladepumpe
+    register_type: read
+    address: 67
+    unit_of_measurement: "%"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Unterdruck Ist"
+    id: ${name}_Unterdruck_Ist
+    register_type: read
+    address: 78
+    unit_of_measurement: "Pa"
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Pelletverbrauch Gesamt"
+    id: ${name}_Pelletverbrauch_Gesamt
+    register_type: read
+    address: 83
+    unit_of_measurement: "t"
+    device_class: weight
+    state_class: total_increasing
+    accuracy_decimals: 1
+    value_type: U_WORD
+    filters:
+      - multiply: 0.1
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Feuerraumtemperatur"
+    id: ${name}_Feuerraumtemperatur
+    register_type: read
+    address: 88
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    value_type: U_WORD
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Anzahl Reinigungen"
+    id: ${name}_Anzahl_Reinigungen
+    register_type: read
+    address: 101
+    state_class: total_increasing
+    value_type: U_WORD
+
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Kesselanforderung Heizkreis oder Boiler"
+    id: ${name}_Kesselanforderung
+    register_type: input
+    address: 56
+    bitmask: 1

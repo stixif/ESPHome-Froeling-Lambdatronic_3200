@@ -1,0 +1,28 @@
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Tuerkontaktschalter"
+    id: ${name}_Tuerkontaktschalter
+    register_type: discrete_input
+    address: 0
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} STB Eingang"
+    id: ${name}_STB_Eingang
+    register_type: discrete_input
+    address: 1
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Not-Aus Eingang"
+    id: ${name}_Not_Aus_Eingang
+    register_type: discrete_input
+    address: 2
+
+  - platform: modbus_controller
+    modbus_controller_id: ${modbus_controller_id}
+    name: "${name} Kesselfreigabe"
+    id: ${name}_Kesselfreigabe
+    register_type: discrete_input
+    address: 3

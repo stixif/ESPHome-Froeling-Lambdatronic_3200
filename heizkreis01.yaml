@@ -42,7 +42,12 @@ number:
     address: 87
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_minus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Vorlauf bei -10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: 10
     max_value: 110
 
@@ -53,7 +58,12 @@ number:
     address: 88
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_plus_10).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Vorlauf bei +10°C gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: 10
     max_value: 110
     
@@ -64,7 +74,12 @@ number:
     address: 79
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_reduction).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Absenkung gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: 0
     max_value: 70
     
@@ -76,7 +91,12 @@ einschaltet"
     address: 80
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_pump_heating).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Pumpengrenze Heizbetrieb gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: -20
     max_value: 50
 
@@ -87,7 +107,12 @@ einschaltet"
     address: 81
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_pump_setback).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Pumpengrenze Absenkbetrieb gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: -20
     max_value: 50
 
@@ -98,6 +123,11 @@ einschaltet"
     address: 86
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_hk1_frost).state) {
+        ESP_LOGW("froeling", "Schreibzugriff HK1 Frostschutztemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: -10
     max_value: 20

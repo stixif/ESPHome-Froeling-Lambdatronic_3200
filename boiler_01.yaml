@@ -29,7 +29,12 @@ number:
     address: 339
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_boiler1_target).state) {
+        ESP_LOGW("froeling", "Schreibzugriff Boiler 1 Solltemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: 10
     max_value: 100
 
@@ -40,7 +45,12 @@ number:
     address: 342
     unit_of_measurement: "°C"
     value_type: U_WORD
-    multiply: 2
+    write_lambda: |-
+      if (!id(froeling_write_boiler1_recharge).state) {
+        ESP_LOGW("froeling", "Schreibzugriff Boiler 1 Nachladetemperatur gesperrt");
+        return {};
+      }
+      return x * 2.0f;
     min_value: 1
     max_value: 90
     

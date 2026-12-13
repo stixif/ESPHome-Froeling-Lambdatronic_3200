@@ -1,0 +1,12 @@
+substitutions:
+  name: froeling
+  modbus_controller_id: froeling
+
+packages:
+  common: !include froeling_common.yaml
+  states: !include froeling_states.yaml
+  kessel_2014: !include b0519_kessel.yaml
+  zones_2014: !include b0519_zones.yaml
+  digital_inputs_2014: !include b0519_digital_inputs.yaml
+  errors_2014: !include b0519_errors.yaml
+  parameters_2014: !include b0519_parameters.yaml

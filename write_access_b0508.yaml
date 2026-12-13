@@ -1,0 +1,105 @@
+switch:
+  - platform: template
+    name: "${name} Schreibfreigabe Kessel-Solltemperatur"
+    id: froeling_write_kessel_solltemperatur
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Vorlauf bei -10°C"
+    id: froeling_write_hk1_minus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Vorlauf bei +10°C"
+    id: froeling_write_hk1_plus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Absenkung"
+    id: froeling_write_hk1_reduction
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Pumpengrenze Heizbetrieb"
+    id: froeling_write_hk1_pump_heating
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Pumpengrenze Absenkbetrieb"
+    id: froeling_write_hk1_pump_setback
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK1 Frostschutztemperatur"
+    id: froeling_write_hk1_frost
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Vorlauf bei -10°C"
+    id: froeling_write_hk2_minus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Vorlauf bei +10°C"
+    id: froeling_write_hk2_plus_10
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Absenkung"
+    id: froeling_write_hk2_reduction
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Pumpengrenze Heizbetrieb"
+    id: froeling_write_hk2_pump_heating
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Pumpengrenze Absenkbetrieb"
+    id: froeling_write_hk2_pump_setback
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe HK2 Frostschutztemperatur"
+    id: froeling_write_hk2_frost
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe Boiler 1 Solltemperatur"
+    id: froeling_write_boiler1_target
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
+
+  - platform: template
+    name: "${name} Schreibfreigabe Boiler 1 Nachladetemperatur"
+    id: froeling_write_boiler1_recharge
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    entity_category: config
